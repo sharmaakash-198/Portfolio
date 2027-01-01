@@ -1,5 +1,10 @@
 # Portfolio redesign: signal trace
 
+> **Replaced.** Akash rejected the signal trace once built. From three working
+> drafts he chose "Inside the chip": a full-screen die of six blocks (About,
+> Hardware, Software + AI, Now, Toolbox, Say hello), each opening a panel whose
+> id is in the URL. The facts and honesty rules below still apply.
+
 "(my call)" marks a choice Akash has not explicitly made.
 
 ## Intent

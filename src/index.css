@@ -4,70 +4,173 @@
 
 @layer base {
   body {
-    @apply bg-paper font-sans text-ink antialiased;
+    @apply min-h-screen bg-die font-sans text-white antialiased;
+    padding: 26px;
   }
-  a:focus-visible,
-  button:focus-visible,
-  input:focus-visible,
-  [tabindex]:focus-visible,
-  textarea:focus-visible {
-    @apply outline outline-2 outline-offset-2 outline-link;
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-white;
   }
-  /* Blue is hard to see on the dark panel. */
-  .on-panel :focus-visible {
-    @apply outline-amber;
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
 }
 
 @layer components {
-  .wrap {
-    @apply mx-auto max-w-5xl px-5 sm:px-8;
-  }
-  .section {
-    @apply wrap border-t border-ink/15 py-14 sm:py-20;
-  }
-  .inline-link {
-    @apply font-medium text-link underline underline-offset-4 hover:text-ink;
+  .pill {
+    @apply inline-block rounded-full border-2 border-gold px-5 py-1.5 font-medium text-gold hover:bg-gold hover:text-die;
   }
 }
 
+/* The chip: a grid of blocks inside a ring of gold bond pads. */
+.die {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  height: calc(100vh - 52px);
+  min-height: 640px;
+  padding: 12px;
+  border-radius: 18px;
+  background: #1d1033;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  grid-template-rows: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 0.62fr);
+  grid-template-areas:
+    'about hardware software'
+    'about hardware software'
+    'now toolbox contact';
+}
+.die::before {
+  --pad: repeating-linear-gradient(90deg, #f4c95d 0 16px, transparent 16px 40px);
+  --side: repeating-linear-gradient(#f4c95d 0 16px, transparent 16px 40px);
+  content: '';
+  position: absolute;
+  inset: -18px;
+  z-index: -1;
+  background:
+    var(--pad) top / 100% 12px no-repeat,
+    var(--pad) bottom / 100% 12px no-repeat,
+    var(--side) left / 12px 100% no-repeat,
+    var(--side) right / 12px 100% no-repeat;
+}
+
+.die-block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: 22px;
+  border-radius: 10px;
+  text-align: left;
+  transition: filter 0.25s, transform 0.25s;
+}
+.die-block:hover,
+.die-block:focus-visible {
+  filter: brightness(1.18) saturate(1.2);
+  transform: scale(1.012);
+}
+/* Faint routing lines over every block. */
+.die-block::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, #ffffff12 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(90deg, #ffffff12 0 1px, transparent 1px 23px);
+}
+
+.block-about { grid-area: about; padding: 0; background: #000; }
+.block-hardware { grid-area: hardware; background: linear-gradient(150deg, #ff5e62, #8e2de2); }
+.block-software { grid-area: software; background: linear-gradient(210deg, #00c6a7, #1e4dd8); }
+.block-now { grid-area: now; background: #5b2bb5; }
+.block-toolbox { grid-area: toolbox; background: #c2410c; }
+.block-contact { grid-area: contact; background: #0f766e; }
+
+.portrait {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.name-plate {
+  position: relative;
+  z-index: 1;
+  padding: 90px 22px 22px;
+  background: linear-gradient(transparent, #000e 55%);
+}
+.name,
+.label,
+.note {
+  position: relative;
+  z-index: 1;
+  display: block;
+}
+.name { font-size: clamp(34px, 4.4vw, 66px); font-weight: 700; line-height: 1.05; }
+.label { font-size: clamp(22px, 2.6vw, 40px); font-weight: 700; line-height: 1.1; }
+.note { opacity: 0.92; }
+
+.thumbs {
+  position: absolute;
+  inset: 20px 20px auto;
+  display: grid;
+  gap: 10px;
+}
+.thumbs img {
+  width: 100%;
+  height: clamp(90px, 17vh, 190px);
+  object-fit: cover;
+  object-position: top left;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 8px 30px #0008;
+  transform: rotate(-2deg);
+}
+.thumbs img + img { transform: rotate(2deg); }
+
+.panel {
+  width: min(960px, 94vw);
+  max-height: 90vh;
+  margin: auto;
+  padding: 0;
+  border: 2px solid #f4c95d;
+  border-radius: 18px;
+  background: #1d1033;
+  color: #fff;
+}
+.panel::backdrop {
+  background: #000b;
+  backdrop-filter: blur(6px);
+}
 @media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-  .draw {
-    stroke-dasharray: 1;
-    animation: draw 2s linear both;
-  }
-  .cursor {
-    animation: sweep 2s linear both;
+  .panel[open] {
+    animation: zoom 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.15);
   }
 }
-
-/* The cursor only exists while the trace is being drawn. */
-.cursor {
-  opacity: 0;
+@media (prefers-reduced-motion: reduce) {
+  .die-block { transition: none; }
 }
-
-@keyframes draw {
+@keyframes zoom {
   from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes sweep {
-  from {
-    transform: translateX(0);
-    opacity: 1;
-  }
-  99% {
-    opacity: 1;
-  }
-  to {
-    transform: translateX(var(--span));
     opacity: 0;
+    transform: scale(0.4);
   }
+}
+
+@media (max-width: 800px) {
+  body { padding: 18px; }
+  .die {
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: 'about' 'hardware' 'software' 'now' 'toolbox' 'contact';
+  }
+  .die-block { min-height: 150px; }
+  .block-about { min-height: 520px; }
+  .thumbs {
+    position: static;
+    margin-bottom: 18px;
+  }
+  .thumbs img { height: 130px; }
 }

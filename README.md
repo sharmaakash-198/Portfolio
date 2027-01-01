@@ -1,6 +1,6 @@
 # Akash Sharma
 
-My portfolio: hardware and software projects, with a UART signal trace you can type into.
+My portfolio, laid out as the inside of a chip: each block opens a part of the story.
 
 Live: <https://akash-sharma-dev.vercel.app/>
 
@@ -9,7 +9,7 @@ Live: <https://akash-sharma-dev.vercel.app/>
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm test         # UART framing
+npm test         # project pictures and links
 npm run lint
 npm run build
 ```
@@ -18,7 +18,7 @@ npm run build
 
 - Projects: `src/data/projects.js`. Add an entry to `building` to show a "Currently building" note.
 - Project pictures: `public/projects/`.
-- Experience, tools and certificates: `src/components/About.jsx`.
+- About me: `src/components/About.jsx`. Tools and certificates: `src/components/Toolbox.jsx`.
 - Resume: replace `public/resume.pdf`.
 
 Built with React, Vite and Tailwind CSS. MIT licensed.
