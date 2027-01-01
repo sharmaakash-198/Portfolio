@@ -1,8 +1,9 @@
 const skills = [
   ['Hardware', 'hardware', ['Verilog', 'Embedded C', '8051', 'Keil', 'Proteus', 'Icarus Verilog', 'GTKWave', 'Vivado']],
-  ['Software', 'software', ['C++', 'Java', 'Python', 'TypeScript', 'JavaScript', 'React', 'Next.js', 'Node.js', 'Express', 'Socket.IO', 'Spring Boot', 'HTML', 'CSS']],
-  ['Data and tools', 'work', ['PostgreSQL', 'MongoDB', 'MySQL', 'Docker', 'Git', 'Postman']],
-  ['Computer science', 'hardware', ['Data structures and algorithms', 'OOP', 'Operating systems', 'DBMS', 'Computer networks']],
+  ['Software', 'software', ['C', 'C++', 'Java', 'Python', 'TypeScript', 'JavaScript', 'React', 'Next.js', 'Node.js', 'Express', 'Socket.IO', 'Spring Boot', 'Spring Data JPA', 'GraphQL', 'REST APIs', 'HTML', 'CSS']],
+  ['Data and tools', 'work', ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis', 'Memcached', 'Prisma', 'Docker', 'Linux', 'Git', 'Postman']],
+  ['AI', 'software', ['LLM integration', 'Gemini API', 'Multi-agent systems', 'Tool calling', 'Prompt engineering']],
+  ['Computer science', 'hardware', ['Data structures and algorithms', 'OOP', 'Operating systems', 'DBMS', 'Computer networks', 'Multithreading and concurrency', 'API design', 'OAuth2 and JWT']],
   ['Certificates', 'gold', ['AWS Generative AI Practitioner', 'MongoDB RAG and vector search', 'Docker Foundations']],
 ]
 
@@ -12,9 +13,9 @@ export function About() {
       <h2 className="text-4xl font-bold sm:text-5xl">About me</h2>
       <div className="mt-6 grid gap-6 text-lg text-white/85 md:grid-cols-2">
         <p>
-          I write software, and I want to understand the machine underneath it, from logic gates
-          and UART frames up to web apps that talk back. My aim is to work as a hardware + software
-          engineer.
+          I&rsquo;m an ECE graduate who writes software and wants to understand the machine
+          underneath it, from logic gates and microcontrollers up to web apps that talk back. My aim
+          is to work as a hardware + software engineer.
         </p>
         <p>
           I&rsquo;ve solved 300+ data structure and algorithm problems on LeetCode and GeeksforGeeks,

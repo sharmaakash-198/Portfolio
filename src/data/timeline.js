@@ -5,10 +5,17 @@ const img = (file, alt) => ({ src: `/projects/${file}`, alt })
 
 export const timeline = [
   {
-    sort: '9999', when: 'Now', kind: 'work',
+    sort: '9999', when: 'Jun 2026 to now', kind: 'work',
     title: 'Software Engineer Intern, Arrise Solutions',
-    stack: 'Noida',
-    text: 'Writing software at work. Outside it, building around microcontrollers, semiconductors and AI, on the way to being a hardware + software engineer.',
+    stack: 'Java 21, Spring Boot, GraphQL, PostgreSQL, Redis, Docker',
+    text: 'Building enterprise backend services, including role-based access control and single sign-on. Outside work, building around microcontrollers, semiconductors and AI.',
+  },
+  {
+    sort: '2026-08', when: 'Aug 2026', kind: 'software',
+    title: 'PHANTOM, a developer automation agent',
+    stack: 'Node.js, Express, LLM APIs, multi-agent, SSE',
+    text: 'An AI agent that reads and edits code, runs commands and uses Git, with specialised roles for design, coding, testing and review, and memory that lasts between sessions.',
+    links: [{ label: 'Code', href: `${GH}/Phantom-AI-Coding-Harness` }],
   },
   {
     sort: '2026-06', when: 'Jun 2026', kind: 'software',
