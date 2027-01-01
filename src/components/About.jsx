@@ -1,35 +1,44 @@
-const journey = [
-  ['Now', 'Software Engineer Intern at Arrise Solutions, Noida.'],
-  ['Building', 'Projects around microcontrollers and semiconductors, alongside AI software.'],
-  ['Next', 'My aim is to work as a hardware + software engineer.'],
-  ['2024', 'Web development intern at Corizo Edutech: responsive interfaces and REST APIs.'],
+const skills = [
+  ['Hardware', 'hardware', ['Verilog', 'Embedded C', '8051', 'Keil', 'Proteus', 'Icarus Verilog', 'GTKWave', 'Vivado']],
+  ['Software', 'software', ['C++', 'Java', 'Python', 'TypeScript', 'JavaScript', 'React', 'Next.js', 'Node.js', 'Spring Boot']],
+  ['Data and tools', 'work', ['PostgreSQL', 'MongoDB', 'MySQL', 'Docker', 'Git', 'Postman']],
+  ['Certificates', 'gold', ['AWS Generative AI Practitioner', 'MongoDB RAG and vector search', 'Docker Foundations']],
 ]
 
-export default function About() {
+export function About() {
   return (
-    <>
-      <div className="grid items-start gap-7 sm:grid-cols-[14rem_1fr]">
-        <img src="/akash-photo.jpg" alt="Akash Sharma" width="1024" height="1536" loading="lazy" className="h-auto w-48 rounded-xl sm:w-full" />
-        <div className="space-y-4 text-lg">
-          <p>
-            I&rsquo;m Akash. I write software, and I want to understand the machine underneath it,
-            from logic gates and UART frames up to web apps that talk back.
-          </p>
-          <p>
-            So far that means a UART controller in Verilog, an 8051 stepper motor controller (simulated, with its PCB designed),
-            a finance app you can speak to, and a packet analyser in C++.
-          </p>
-          <p>I&rsquo;ve also solved 300+ data structure and algorithm problems and volunteered with the National Service Scheme.</p>
-        </div>
+    <section id="about" className="wrap py-16">
+      <h2 className="text-4xl font-bold sm:text-5xl">About me</h2>
+      <div className="mt-6 grid gap-6 text-lg text-white/85 md:grid-cols-2">
+        <p>
+          I write software, and I want to understand the machine underneath it, from logic gates
+          and UART frames up to web apps that talk back. My aim is to work as a hardware + software
+          engineer.
+        </p>
+        <p>
+          I&rsquo;ve solved 300+ data structure and algorithm problems and volunteered with the
+          National Service Scheme. Right now I&rsquo;m building projects around microcontrollers,
+          semiconductors and AI software.
+        </p>
       </div>
-      <dl className="mt-8 divide-y divide-white/15">
-        {journey.map(([when, what]) => (
-          <div key={when} className="grid gap-1 py-4 sm:grid-cols-[8rem_1fr]">
-            <dt className="font-bold text-gold">{when}</dt>
-            <dd>{what}</dd>
+    </section>
+  )
+}
+
+export function Skills() {
+  return (
+    <section id="skills" className="wrap py-16">
+      <h2 className="text-4xl font-bold sm:text-5xl">What I work with</h2>
+      <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        {skills.map(([name, kind, items]) => (
+          <div key={name} className={`card kind-${kind} p-6`}>
+            <h3 className="tag">{name}</h3>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {items.map((item) => <li key={item} className="skill">{item}</li>)}
+            </ul>
           </div>
         ))}
-      </dl>
-    </>
+      </div>
+    </section>
   )
 }

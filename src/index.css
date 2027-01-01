@@ -4,173 +4,185 @@
 
 @layer base {
   body {
-    @apply min-h-screen bg-die font-sans text-white antialiased;
-    padding: 26px;
+    @apply bg-die font-sans text-white antialiased;
+    background-image: radial-gradient(#ffffff14 1px, transparent 1.5px);
+    background-size: 28px 28px;
+    overflow-x: hidden;
+  }
+  section[id] {
+    scroll-margin-top: 70px;
   }
   :focus-visible {
     @apply outline outline-2 outline-offset-2 outline-white;
   }
-  html:has(dialog[open]) {
-    overflow: hidden;
-  }
 }
 
 @layer components {
+  .wrap {
+    @apply mx-auto max-w-5xl px-5 sm:px-8;
+  }
   .pill {
     @apply inline-block rounded-full border-2 border-gold px-5 py-1.5 font-medium text-gold hover:bg-gold hover:text-die;
   }
+  .pill-solid {
+    @apply bg-gold text-die;
+  }
 }
 
-/* The chip: a grid of blocks inside a ring of gold bond pads. */
-.die {
-  position: relative;
-  display: grid;
-  gap: 10px;
-  height: calc(100vh - 52px);
-  min-height: 640px;
-  padding: 12px;
-  border-radius: 18px;
-  background: #1d1033;
-  grid-template-columns: 1.25fr 1fr 1fr;
-  grid-template-rows: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 0.62fr);
-  grid-template-areas:
-    'about hardware software'
-    'about hardware software'
-    'now toolbox contact';
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #12081fe6;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #f4c95d55;
 }
-.die::before {
-  --pad: repeating-linear-gradient(90deg, #f4c95d 0 16px, transparent 16px 40px);
-  --side: repeating-linear-gradient(#f4c95d 0 16px, transparent 16px 40px);
+
+/* The photo sits in a chip package with gold pins down both sides. */
+.chip {
+  position: relative;
+  padding: 14px;
+  border-radius: 16px;
+  background: #07040d;
+  box-shadow: 0 0 0 2px #3a2a55, 0 0 80px #8e2de266;
+}
+.chip::before,
+.chip::after {
   content: '';
   position: absolute;
-  inset: -18px;
-  z-index: -1;
-  background:
-    var(--pad) top / 100% 12px no-repeat,
-    var(--pad) bottom / 100% 12px no-repeat,
-    var(--side) left / 12px 100% no-repeat,
-    var(--side) right / 12px 100% no-repeat;
+  top: 24px;
+  bottom: 24px;
+  width: 18px;
+  background: repeating-linear-gradient(#f4c95d 0 14px, transparent 14px 34px);
 }
+.chip::before { left: -18px; }
+.chip::after { right: -18px; }
 
-.die-block {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+.kind-hardware { --kind: #ff5e9c; }
+.kind-software { --kind: #22d3c5; }
+.kind-work { --kind: #a78bfa; }
+.kind-gold { --kind: #f4c95d; }
+
+.card {
   overflow: hidden;
-  padding: 22px;
-  border-radius: 10px;
-  text-align: left;
-  transition: filter 0.25s, transform 0.25s;
+  border: 1px solid #ffffff1f;
+  border-top: 4px solid var(--kind);
+  border-radius: 14px;
+  background: #1d1033;
+  transition: transform 0.25s, box-shadow 0.25s;
 }
-.die-block:hover,
-.die-block:focus-visible {
-  filter: brightness(1.18) saturate(1.2);
-  transform: scale(1.012);
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 50px color-mix(in srgb, var(--kind) 35%, transparent);
 }
-/* Faint routing lines over every block. */
-.die-block::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    repeating-linear-gradient(0deg, #ffffff12 0 1px, transparent 1px 9px),
-    repeating-linear-gradient(90deg, #ffffff12 0 1px, transparent 1px 23px);
+.tag { color: var(--kind); font-weight: 700; }
+.skill {
+  border-radius: 999px;
+  background: #ffffff14;
+  padding: 6px 14px;
 }
 
-.block-about { grid-area: about; padding: 0; background: #000; }
-.block-hardware { grid-area: hardware; background: linear-gradient(150deg, #ff5e62, #8e2de2); }
-.block-software { grid-area: software; background: linear-gradient(210deg, #00c6a7, #1e4dd8); }
-.block-now { grid-area: now; background: #5b2bb5; }
-.block-toolbox { grid-area: toolbox; background: #c2410c; }
-.block-contact { grid-area: contact; background: #0f766e; }
-
-.portrait {
-  position: absolute;
-  inset: 0;
+.shot {
+  display: block;
+  height: 210px;
+  background: #fff;
+  overflow: hidden;
+}
+.shot img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top;
-}
-.name-plate {
-  position: relative;
-  z-index: 1;
-  padding: 90px 22px 22px;
-  background: linear-gradient(transparent, #000e 55%);
-}
-.name,
-.label,
-.note {
-  position: relative;
-  z-index: 1;
-  display: block;
-}
-.name { font-size: clamp(34px, 4.4vw, 66px); font-weight: 700; line-height: 1.05; }
-.label { font-size: clamp(22px, 2.6vw, 40px); font-weight: 700; line-height: 1.1; }
-.note { opacity: 0.92; }
-
-.thumbs {
-  position: absolute;
-  inset: 20px 20px auto;
-  display: grid;
-  gap: 10px;
-}
-.thumbs img {
-  width: 100%;
-  height: clamp(90px, 17vh, 190px);
-  object-fit: cover;
   object-position: top left;
-  border-radius: 8px;
+  transition: transform 0.4s;
+}
+.shot:hover img { transform: scale(1.08); }
+.thumb {
+  width: 64px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 6px;
   background: #fff;
-  box-shadow: 0 8px 30px #0008;
-  transform: rotate(-2deg);
+  opacity: 0.55;
 }
-.thumbs img + img { transform: rotate(2deg); }
+.thumb[aria-pressed='true'] {
+  opacity: 1;
+  box-shadow: 0 0 0 2px var(--kind);
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
 
-.panel {
-  width: min(960px, 94vw);
-  max-height: 90vh;
-  margin: auto;
-  padding: 0;
-  border: 2px solid #f4c95d;
-  border-radius: 18px;
-  background: #1d1033;
-  color: #fff;
+/* Timeline: a copper trace with a glowing part that follows the scroll. */
+.timeline {
+  position: relative;
+  margin-top: 48px;
 }
-.panel::backdrop {
-  background: #000b;
-  backdrop-filter: blur(6px);
+.timeline::before,
+.timeline::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 9px;
+  width: 4px;
+  height: 100%;
+  border-radius: 4px;
+  background: #5a3d22;
 }
+.timeline::after {
+  height: calc(var(--done, 0) * 100%);
+  background: #f4c95d;
+  box-shadow: 0 0 18px #f4c95d;
+}
+.entry {
+  position: relative;
+  padding: 0 0 48px 44px;
+}
+.node {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: var(--kind);
+  box-shadow: 0 0 0 5px #12081f, 0 0 20px var(--kind);
+}
+.when {
+  margin-bottom: 10px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--kind);
+}
+
+@media (min-width: 800px) {
+  .timeline::before,
+  .timeline::after { left: calc(50% - 2px); }
+  .entry {
+    width: 50%;
+    padding: 0 40px 56px 0;
+  }
+  /* Neighbours overlap a little, so one side is never a long blank. */
+  .entry + .entry { margin-top: -100px; }
+  .entry-left .node { left: auto; right: -11px; }
+  .entry-left .when { text-align: right; }
+  .entry-right {
+    margin-left: 50%;
+    padding: 0 0 56px 40px;
+  }
+  .entry-right .node { left: -11px; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .panel[open] {
-    animation: zoom 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.15);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .die-block { transition: none; }
-}
-@keyframes zoom {
-  from {
+  html { scroll-behavior: smooth; }
+  .reveal .card,
+  .reveal .node {
     opacity: 0;
-    transform: scale(0.4);
+    transition: opacity 0.6s, transform 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.25s;
   }
-}
-
-@media (max-width: 800px) {
-  body { padding: 18px; }
-  .die {
-    height: auto;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-    grid-template-areas: 'about' 'hardware' 'software' 'now' 'toolbox' 'contact';
-  }
-  .die-block { min-height: 150px; }
-  .block-about { min-height: 520px; }
-  .thumbs {
-    position: static;
-    margin-bottom: 18px;
-  }
-  .thumbs img { height: 130px; }
+  .reveal .card { transform: translateY(60px); }
+  .reveal .entry-left .card { transform: translate(-70px, 20px); }
+  .reveal .entry-right .card { transform: translate(70px, 20px); }
+  .reveal .node { transform: scale(0); }
+  .reveal .in .card,
+  .reveal .in .node { opacity: 1; transform: none; }
+  .reveal .in .card:hover { transform: translateY(-4px); }
 }

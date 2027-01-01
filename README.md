@@ -1,6 +1,6 @@
 # Akash Sharma
 
-My portfolio, laid out as the inside of a chip: each block opens a part of the story.
+My portfolio, a scrolling timeline of work and projects.
 
 Live: <https://akash-sharma-dev.vercel.app/>
 
@@ -16,9 +16,9 @@ npm run build
 
 ## Change the content
 
-- Projects: `src/data/projects.js`. Add an entry to `building` to show a "Currently building" note.
+- Timeline (jobs and projects): `src/data/timeline.js`.
 - Project pictures: `public/projects/`.
-- About me: `src/components/About.jsx`. Tools and certificates: `src/components/Toolbox.jsx`.
+- About me and skills: `src/components/About.jsx`.
 - Resume: replace `public/resume.pdf`.
 
 Built with React, Vite and Tailwind CSS. MIT licensed.

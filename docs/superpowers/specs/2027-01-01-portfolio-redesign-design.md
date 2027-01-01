@@ -1,5 +1,9 @@
 # Portfolio redesign: signal trace
 
+> **Replaced twice.** The current site is a single scrolling page: hero, about,
+> a filterable timeline (newest first) that powers up on scroll, skills, contact.
+> The chip draft below came before it.
+>
 > **Replaced.** Akash rejected the signal trace once built. From three working
 > drafts he chose "Inside the chip": a full-screen die of six blocks (About,
 > Hardware, Software + AI, Now, Toolbox, Say hello), each opening a panel whose
