@@ -29,7 +29,7 @@ export default function Entry({ entry, side }) {
         <div className="p-5">
           <p className="tag">{KIND[kind]}</p>
           <h3 className="mt-2 text-2xl font-bold leading-tight">{title}</h3>
-          <p className="mt-1 text-sm text-gold">{stack}</p>
+          {stack && <p className="mt-1 text-sm text-gold">{stack}</p>}
           <p className="mt-3 text-white/85">{text}</p>
           {links.length > 0 && (
             <p className="mt-4 flex flex-wrap gap-2">

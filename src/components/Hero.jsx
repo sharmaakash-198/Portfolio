@@ -5,8 +5,8 @@ export default function Hero() {
         <p className="text-xl text-gold">Hi, I&rsquo;m</p>
         <h1 className="text-6xl font-bold leading-none sm:text-8xl">Akash<br />Sharma</h1>
         <p className="mt-6 max-w-xl text-lg text-white/85">
-          Software engineer intern in Noida, building toward hardware. From UART frames in Verilog
-          to apps you can talk to.
+          Software engineer intern, building toward hardware. From digital design in Verilog to
+          apps you can talk to.
         </p>
         <p className="mt-8 flex flex-wrap gap-3">
           <a href="#journey" className="pill pill-solid">See my journey</a>

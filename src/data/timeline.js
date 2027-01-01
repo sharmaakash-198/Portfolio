@@ -7,7 +7,6 @@ export const timeline = [
   {
     sort: '9999', when: 'Now', kind: 'work',
     title: 'Software Engineer Intern, Arrise Solutions',
-    stack: 'Noida',
     text: 'Writing software at work. Outside it, building around microcontrollers, semiconductors and AI, on the way to being a hardware + software engineer.',
   },
   {

@@ -12,9 +12,9 @@ export function About() {
       <h2 className="text-4xl font-bold sm:text-5xl">About me</h2>
       <div className="mt-6 grid gap-6 text-lg text-white/85 md:grid-cols-2">
         <p>
-          I write software, and I want to understand the machine underneath it, from logic gates
-          and UART frames up to web apps that talk back. My aim is to work as a hardware + software
-          engineer.
+          I&rsquo;m an ECE student who writes software and wants to understand the machine
+          underneath it, from logic gates and microcontrollers up to web apps that talk back. My aim
+          is to work as a hardware + software engineer.
         </p>
         <p>
           I&rsquo;ve solved 300+ data structure and algorithm problems on LeetCode and GeeksforGeeks,
