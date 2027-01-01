@@ -1,7 +1,8 @@
 const skills = [
   ['Hardware', 'hardware', ['Verilog', 'Embedded C', '8051', 'Keil', 'Proteus', 'Icarus Verilog', 'GTKWave', 'Vivado']],
-  ['Software', 'software', ['C++', 'Java', 'Python', 'TypeScript', 'JavaScript', 'React', 'Next.js', 'Node.js', 'Spring Boot']],
+  ['Software', 'software', ['C++', 'Java', 'Python', 'TypeScript', 'JavaScript', 'React', 'Next.js', 'Node.js', 'Express', 'Socket.IO', 'Spring Boot', 'HTML', 'CSS']],
   ['Data and tools', 'work', ['PostgreSQL', 'MongoDB', 'MySQL', 'Docker', 'Git', 'Postman']],
+  ['Computer science', 'hardware', ['Data structures and algorithms', 'OOP', 'Operating systems', 'DBMS', 'Computer networks']],
   ['Certificates', 'gold', ['AWS Generative AI Practitioner', 'MongoDB RAG and vector search', 'Docker Foundations']],
 ]
 
@@ -16,8 +17,9 @@ export function About() {
           engineer.
         </p>
         <p>
-          I&rsquo;ve solved 300+ data structure and algorithm problems and volunteered with the
-          National Service Scheme. Right now I&rsquo;m building projects around microcontrollers,
+          I&rsquo;ve solved 300+ data structure and algorithm problems on LeetCode and GeeksforGeeks,
+          scored 98.54 percentile in JEE Mains 2022, and volunteered with the National Service
+          Scheme at NIT Kurukshetra. Right now I&rsquo;m building projects around microcontrollers,
           semiconductors and AI software.
         </p>
       </div>

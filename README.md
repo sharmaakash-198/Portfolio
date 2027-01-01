@@ -19,6 +19,7 @@ npm run build
 - Timeline (jobs and projects): `src/data/timeline.js`.
 - Project pictures: `public/projects/`.
 - About me and skills: `src/components/About.jsx`.
+- Education: `src/components/Education.jsx`.
 - Resume: replace `public/resume.pdf`.
 
 Built with React, Vite and Tailwind CSS. MIT licensed.

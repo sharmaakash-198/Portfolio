@@ -74,6 +74,13 @@ export const timeline = [
     ],
   },
   {
+    sort: '2025-05', when: 'May 2025', kind: 'software',
+    title: 'Recipe Generator',
+    stack: 'React, Node.js',
+    text: 'A responsive web app with a modular Node.js API behind it.',
+    links: [{ label: 'Code', href: `${GH}/AI-Recipe-Generator-Application` }],
+  },
+  {
     sort: '2024-06', when: 'Jun 2024', kind: 'work',
     title: 'Web Development Intern, Corizo Edutech',
     stack: 'Remote',
