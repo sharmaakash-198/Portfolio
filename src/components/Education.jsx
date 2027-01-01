@@ -3,7 +3,7 @@ const education = [
     school: 'National Institute of Technology, Kurukshetra',
     course: 'B.Tech, Electronics and Communication Engineering',
     years: '2022 – 2026',
-    score: 'CGPA 8.25 / 10',
+    score: 'CGPA 8.28 / 10',
   },
   {
     school: 'VidyaSagar School, Indore',
