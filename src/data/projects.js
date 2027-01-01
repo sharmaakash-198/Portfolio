@@ -55,10 +55,11 @@ export const software = [
     points: [
       'Compares your skills with a target role and shows the gap.',
       'Builds a month-by-month learning roadmap.',
+      'The hosted page is the front end only; signing in needs the backend, which is not hosted yet.',
     ],
     images: [{ src: '/projects/career.png', alt: 'Career Compass home page', width: 1280, height: 800 }],
     links: [
-      { label: 'Live site', href: 'https://career-compass-rzxl.vercel.app/' },
+      { label: 'Front-end preview', href: 'https://career-compass-rzxl.vercel.app/' },
       { label: 'Code', href: `${GITHUB}/Career-Compass` },
     ],
   },
@@ -82,7 +83,7 @@ export const other = [
   },
   {
     title: 'Real-time chat app',
-    note: 'MERN with Socket.IO. Live, on a free server, so the first load is slow.',
-    href: 'https://mern-chat-app-z3y3.onrender.com',
+    note: 'MERN with Socket.IO and JWT sign-in.',
+    href: `${GITHUB}/MERN-Chat-App`,
   },
 ]

@@ -160,3 +160,9 @@ updates it himself and sends a new file.
 
 Component layout, spacing, exact copy in Akash's voice (plain, no buzzwords),
 and animation technique.
+
+## Changed during the build
+
+Review found that the chat app's database is unreachable and Career Compass's
+hosted page calls `localhost`. The chat app links to its code, and Career
+Compass's link is labelled "Front-end preview" until its backend is hosted.

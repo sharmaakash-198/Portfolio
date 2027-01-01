@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { encode, sanitize, FRAME_BITS, MAX_CHARS } from '../lib/uart'
 
 const BIT = 16
@@ -15,6 +15,12 @@ export default function Analyser({ initial }) {
   const [typed, setTyped] = useState(false)
   const { levels, chars } = encode(text)
   const width = levels.length * BIT
+  const box = useRef(null)
+  // Keep the character just typed in view when the trace is wider than its box.
+  const end = chars.length ? (chars[chars.length - 1].start + FRAME_BITS) * BIT : 0
+  useEffect(() => {
+    if (typed) box.current.scrollLeft = end - box.current.clientWidth
+  }, [typed, end])
   const path =
     `M0 ${y(levels[0])}` +
     levels.map((level, i) => `V${y(level)}H${(i + 1) * BIT}`).join('')
@@ -23,10 +29,10 @@ export default function Analyser({ initial }) {
     : 'Idle UART line'
 
   return (
-    <div className="rounded-lg bg-panel p-4 text-white sm:p-6">
+    <div className="on-panel rounded-lg bg-panel p-4 text-white sm:p-6">
       <div className="flex gap-3">
         <span aria-hidden="true" className="pt-11 font-mono text-sm text-white/70">TX</span>
-        <div className="min-w-0 flex-1 overflow-x-auto pb-2">
+        <div ref={box} tabIndex={0} aria-label="Signal trace, scrolls sideways" role="group" className="min-w-0 flex-1 overflow-x-auto pb-2">
           <svg width={width} height="140" viewBox={`0 0 ${width} 140`} role="img" aria-label={description} className="font-mono">
             {chars.map((c, n) => (
               <g key={`${n}-${c.code}`}>
