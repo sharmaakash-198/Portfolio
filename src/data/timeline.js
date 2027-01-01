@@ -65,9 +65,13 @@ export const timeline = [
   {
     sort: '2025-08a', when: 'Aug 2025', kind: 'software',
     title: 'Real-time chat app',
-    stack: 'Node.js, Express, Socket.IO, JWT',
-    text: 'Instant private messaging with token-based sign-in.',
-    links: [{ label: 'Code', href: `${GH}/MERN-Chat-App` }],
+    stack: 'React, Node.js, Express, MongoDB, Socket.IO, WebRTC, JWT',
+    text: 'Private messaging with 1-on-1 audio and video calls, typing indicators, reactions, editing and deleting, backed by JWT sign-in and a light/dark interface.',
+    images: [img('chat.png', 'Real-time chat app workspace')],
+    links: [
+      { label: 'Live site', href: 'https://mern-chat-app-z3y3.onrender.com/' },
+      { label: 'Code', href: `${GH}/MERN-Chat-App` },
+    ],
   },
   {
     sort: '2025-06', when: 'Jun 2025', kind: 'software',

@@ -1,6 +1,6 @@
 const skills = [
   ['Hardware', 'hardware', ['Verilog', 'Embedded C', '8051', 'Keil', 'Proteus', 'Icarus Verilog', 'GTKWave', 'Vivado']],
-  ['Software', 'software', ['C', 'C++', 'Java', 'Python', 'TypeScript', 'JavaScript', 'React', 'Next.js', 'Node.js', 'Express', 'Socket.IO', 'Spring Boot', 'Spring Data JPA', 'GraphQL', 'REST APIs', 'HTML', 'CSS']],
+  ['Software', 'software', ['C', 'C++', 'Java', 'Python', 'TypeScript', 'JavaScript', 'React', 'Next.js', 'Node.js', 'Express', 'Socket.IO', 'WebRTC', 'Spring Boot', 'Spring Data JPA', 'GraphQL', 'REST APIs', 'HTML', 'CSS']],
   ['Data and tools', 'work', ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis', 'Memcached', 'Prisma', 'Docker', 'Linux', 'Git', 'Postman']],
   ['AI', 'software', ['LLM integration', 'Gemini API', 'Multi-agent systems', 'Tool calling', 'Prompt engineering']],
   ['Computer science', 'hardware', ['Data structures and algorithms', 'OOP', 'Operating systems', 'DBMS', 'Computer networks', 'Multithreading and concurrency', 'API design', 'OAuth2 and JWT']],
